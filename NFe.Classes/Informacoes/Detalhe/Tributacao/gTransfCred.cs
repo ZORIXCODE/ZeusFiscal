@@ -7,8 +7,11 @@ namespace NFe.Classes.Informacoes.Detalhe.Tributacao
         private decimal _vIbs;
         private decimal _vCbs;
 
-        // UB107
         [XmlElement(Order = 1)]
+        public string competApur { get; set; }
+
+        // UB107
+        [XmlElement(Order = 2)]
         public decimal vIBS
         {
             get => _vIbs.Arredondar(2);
@@ -16,7 +19,7 @@ namespace NFe.Classes.Informacoes.Detalhe.Tributacao
         }
 
         // UB108
-        [XmlElement(Order = 2)]
+        [XmlElement(Order = 3)]
         public decimal vCBS
         {
             get => _vCbs.Arredondar(2);
