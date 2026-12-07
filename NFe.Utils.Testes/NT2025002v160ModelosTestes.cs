@@ -34,12 +34,12 @@ namespace NFe.Utils.Testes
         }
 
         [Fact]
-        public void BaseTotalOmitidaPermaneceOmitidaAposDesserializacao()
+        public void BaseTotalObrigatoriaNoXsdEhEmitidaMesmoQuandoNaoInformada()
         {
             var xml = Serializar(new IBSCBSTot());
 
-            Assert.Null(XElement.Parse(xml).Element("vBCIBSCBS"));
-            Assert.Null(XElement.Parse(Serializar(Desserializar<IBSCBSTot>(xml)))
+            Assert.Equal("0", XElement.Parse(xml).Element("vBCIBSCBS")?.Value);
+            Assert.NotNull(XElement.Parse(Serializar(Desserializar<IBSCBSTot>(xml)))
                 .Element("vBCIBSCBS"));
         }
 

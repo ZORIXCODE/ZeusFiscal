@@ -4,7 +4,7 @@ namespace NFe.Classes.Informacoes.Total
 {
     public class IBSCBSTot
     {
-        private decimal? _vBCIBSCBS;
+        private decimal _vBCIBSCBS;
 
         /// <summary>
         /// W35 - Valor total da BC do IBS e da CBS
@@ -12,13 +12,8 @@ namespace NFe.Classes.Informacoes.Total
         [XmlElement(Order = 1)]
         public decimal vBCIBSCBS
         {
-            get => _vBCIBSCBS.GetValueOrDefault();
+            get => _vBCIBSCBS;
             set => _vBCIBSCBS = value.Arredondar(2);
-        }
-
-        public bool ShouldSerializevBCIBSCBS()
-        {
-            return _vBCIBSCBS.HasValue;
         }
 
         /// <summary>
